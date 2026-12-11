@@ -1,7 +1,10 @@
 ---
 // cf-link — marks itself aria-current="page" when href is the current page.
-const { href, variant, ...rest } = Astro.props;
+// `page` prepends a teletext page number (styled on the nav variant).
+const { href, variant, page, ...rest } = Astro.props;
 const trim = (p: string) => p.replace(/\/$/, '');
 const current = trim(href) === trim(Astro.url.pathname) ? 'page' : undefined;
 ---
-<a class="cf-link" href={href} data-variant={variant} aria-current={current} {...rest}><slot /></a>
+<a class="cf-link" href={href} data-variant={variant} aria-current={current} {...rest}
+  >{page && <span class="cf-link__page">{page}</span>}<slot /></a
+>

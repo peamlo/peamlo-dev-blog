@@ -1,0 +1,14 @@
+---
+// cf-header-row as the page shell's header (both classes on one <header>, no wrapper):
+// P100 PEAMLO.DEV 100 Dec11 12:51:39. `time` is when the page was published, shown in UTC.
+const { page, service, time }: { page: number; service: string; time: Date } = Astro.props;
+const utc = time.toUTCString(); // "Fri, 11 Dec 2026 12:51:39 GMT"
+---
+<header class="cf-page__header cf-header-row">
+  <span class="cf-header-row__page">P{page}</span>
+  <span class="cf-header-row__service">{service}</span>
+  <span class="cf-header-row__rolling">{page}</span>
+  <time class="cf-header-row__time" datetime={time.toISOString()}
+    ><span class="cf-header-row__date">{utc.slice(8, 11)}{utc.slice(5, 7)}</span> {utc.slice(17, 25)}</time
+  >
+</header>

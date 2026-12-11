@@ -1,10 +1,12 @@
 ---
-// cf-page shell: header / body / footer slots. `frame` = 4:3 screen, where only the
-// body scrolls, so it gets tabindex="0" to stay keyboard-reachable.
-const { frame = false } = Astro.props;
+// cf-page shell. The "header" slot takes the <header class="cf-page__header …"> itself
+// (e.g. HeaderRow), since a header row must not be wrapped; the body and footer are wrapped here.
+// `frame` = 4:3 screen, where only the body scrolls, so it gets tabindex="0" to stay keyboard-reachable.
+// `cells` = the frame's grid: 40 (teletext, the default), 60 or 80 for denser, smaller type.
+const { frame = false, cells }: { frame?: boolean; cells?: 40 | 60 | 80 } = Astro.props;
 ---
-<div class="cf-page" data-frame={frame || undefined}>
-  <header class="cf-page__header"><slot name="header" /></header>
+<div class="cf-page" data-frame={frame || undefined} data-cells={cells}>
+  <slot name="header" />
   <main class="cf-page__body" tabindex={frame ? 0 : undefined}><slot /></main>
   <footer class="cf-page__footer"><slot name="footer" /></footer>
 </div>

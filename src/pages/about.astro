@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Stack from '../components/cf/Stack.astro';
 import Button from '../components/cf/Button.astro';
+import { ABOUT_PAGE } from '../posts';
 ---
-<Base title="About">
+<Base title="About" page={ABOUT_PAGE}>
   <Stack gap="4">
-    <h1>P199 · About</h1>
+    <h1>About</h1>
     <p>I'm Pedro Amengual. I build web interfaces and design systems, and I like them small.</p>
     <p>
       <Button href="https://github.com/peamlo" variant="green">GitHub ▸</Button>

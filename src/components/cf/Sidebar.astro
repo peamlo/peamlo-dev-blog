@@ -1,0 +1,12 @@
+---
+// cf-sidebar — a fixed-width rail (slot "side") beside a fluid main column; wraps to a stack
+// when the main column would drop below its minimum. side: right flips the rail. gap: 0–8.
+// rail / min: the rail's width and the main column's minimum (e.g. "14ch", "14em"), through
+// the primitive's --cf-sidebar-side / --cf-sidebar-content-min escape hatches.
+const { side, gap, rail, min } = Astro.props;
+const vars = [rail && `--cf-sidebar-side: ${rail}`, min && `--cf-sidebar-content-min: ${min}`];
+---
+<div class="cf-sidebar" data-side={side} data-gap={gap} style={vars.filter(Boolean).join('; ') || undefined}>
+  <div class="cf-sidebar__side"><slot name="side" /></div>
+  <div class="cf-sidebar__main"><slot /></div>
+</div>

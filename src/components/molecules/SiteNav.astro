@@ -1,15 +1,22 @@
 ---
-import Cluster from '../cf/Cluster.astro';
+import Stack from '../cf/Stack.astro';
 import Link from '../cf/Link.astro';
 import { url } from '../../url';
+import { getPosts, HOME_PAGE, ABOUT_PAGE } from '../../posts';
 
-const pages = [
-  { label: 'Home', href: url() },
-  { label: 'About', href: url('about/') },
-];
+const posts = await getPosts();
 ---
 <nav aria-label="Site">
-  <Cluster as="ul" gap="3" role="list">
-    {pages.map((p) => <li><Link variant="nav" href={p.href}>{p.label}</Link></li>)}
-  </Cluster>
+  <Stack gap="3">
+    <Stack as="ul" gap="1" role="list">
+      <li><Link variant="nav" page={HOME_PAGE} href={url()}>Home</Link></li>
+      <li><Link variant="nav" page={ABOUT_PAGE} href={url('about/')}>About</Link></li>
+    </Stack>
+    <h2 id="site-nav-posts">Posts</h2>
+    <Stack as="ul" gap="1" role="list" aria-labelledby="site-nav-posts">
+      {posts.map(({ post, page }) => (
+        <li><Link variant="nav" page={page} href={url(`posts/${post.id}/`)}>{post.data.title}</Link></li>
+      ))}
+    </Stack>
+  </Stack>
 </nav>

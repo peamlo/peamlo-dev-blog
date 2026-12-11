@@ -1,12 +1,20 @@
 ---
 import '@peamlo/ceefax-ui';
 import Page from '../components/cf/Page.astro';
+import HeaderRow from '../components/cf/HeaderRow.astro';
 import Fastext from '../components/cf/Fastext.astro';
-import Center from '../components/cf/Center.astro';
+import Sidebar from '../components/cf/Sidebar.astro';
 import SiteNav from '../components/molecules/SiteNav.astro';
 import { url } from '../url';
 
-const { title, description = 'Pedro Amengual — blog and portfolio.' } = Astro.props;
+// `page` is the teletext page number (src/posts.ts); `date` is when the page was published,
+// for the header row's clock — a post passes its date, other pages the build time.
+const {
+  title,
+  description = 'Pedro Amengual — blog and portfolio.',
+  page,
+  date = new Date(),
+}: { title?: string; description?: string; page: number; date?: Date } = Astro.props;
 const keys = [
   { label: 'Home', href: url(), band: 'red' as const },
   { label: 'About', href: url('about/'), band: 'green' as const },
@@ -23,10 +31,19 @@ const keys = [
     <title>{title ? `${title} · peamlo.dev` : 'peamlo.dev'}</title>
   </head>
   <body>
-    <Page>
-      <Center slot="header" max="layout"><SiteNav /></Center>
-      <Center max="layout"><slot /></Center>
-      <Center slot="footer" max="layout"><Fastext keys={keys} /></Center>
+    <!-- The screen frame lines header, body and footer up on one cell grid, so nothing
+         wraps the slots' content: a Center would add its own padding and width. -->
+    <Page frame cells={80}>
+      <HeaderRow slot="header" page={page} service="PEAMLO.DEV" time={date} />
+      <!-- In the frame (1em = cell / 0.6) the default 20-cell rail + 2-cell gap leaves the main
+           column 58 cells (80-cell grid) = 34.8em, above the 14em minimum, so the rail stays
+           beside the content. Below 40em the frame is off and a phone's main column falls under
+           14em, so the rail stacks on top. -->
+      <Sidebar gap="3" min="14em">
+        <SiteNav slot="side" />
+        <slot />
+      </Sidebar>
+      <Fastext slot="footer" keys={keys} />
     </Page>
   </body>
 </html>

@@ -13,7 +13,7 @@ A site-specific component in `src/components/molecules/` composed from adapters 
 _Avoid_: widget, section, organism
 
 **Layout**:
-An Astro layout in `src/layouts/` that wraps a whole page in the page shell. `Base` is the only one; it imports the ceefax-ui stylesheet once.
+An Astro layout in `src/layouts/` that wraps a whole page in the page shell. `Base` is the only one; it imports the ceefax-ui stylesheet once. It turns on the screen frame, on its denser 80-cell grid, so the header row, body and footer share one grid; nothing may wrap the slots' content, or it leaves the grid.
 _Avoid_: template, shell (the page shell is the ceefax-ui structure the layout renders)
 
 **Post**:
@@ -25,8 +25,12 @@ The molecule that previews a post in a list: title linking to the post, date, de
 _Avoid_: teaser, excerpt card
 
 **Site nav**:
-The molecule in the page header: links to the top-level pages, with the current one marked by `aria-current="page"` (the selected caret).
+The molecule in the sidebar rail on every page: a vertical list of the top-level pages (Home, About) and every post, each with its page number, the current one marked by `aria-current="page"` (the selected caret). The fastext bar is the remote-control shortcut to the same top-level pages; the site nav is the index.
 _Avoid_: menu, navbar, header links
+
+**Page number**:
+The teletext number a page is known by: Home is 100, About 199, posts from 201 numbered oldest first (`src/posts.ts`). Shown in the header row and beside each site nav link; never in a page's heading.
+_Avoid_: page id, index, slug
 
 **App**:
 A small content-based tool or page that lives as a route under `src/pages/apps/`, sharing the blog's collections and adapters. Extracted to its own repo only once it outgrows the blog.

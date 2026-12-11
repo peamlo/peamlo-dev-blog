@@ -1,20 +1,18 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Stack from '../components/cf/Stack.astro';
 import PostCard from '../components/molecules/PostCard.astro';
+import { getPosts, HOME_PAGE } from '../posts';
 
-const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const posts = await getPosts();
 const variants = ['cyan', 'yellow', 'green', 'magenta'];
 ---
-<Base>
+<Base page={HOME_PAGE}>
   <Stack gap="4">
-    <h1>P100 · peamlo.dev</h1>
+    <h1>peamlo.dev</h1>
     <p>Notes on CSS, design systems and the web, by Pedro Amengual.</p>
     <Stack as="ul" gap="3" role="list" aria-label="Posts">
-      {posts.map((post, i) => <li><PostCard post={post} variant={variants[i % variants.length]} /></li>)}
+      {posts.map(({ post }, i) => <li><PostCard post={post} variant={variants[i % variants.length]} /></li>)}
     </Stack>
   </Stack>
 </Base>
