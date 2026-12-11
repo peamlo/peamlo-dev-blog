@@ -1,18 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import Stack from '../components/cf/Stack.astro';
+import Grid from '../components/cf/Grid.astro';
 import Button from '../components/cf/Button.astro';
 import Mosaic from '../components/cf/Mosaic.astro';
 import { ABOUT_PAGE } from '../posts';
 import { TELETEXT_SET } from '../art';
+
+const LINKS = [
+  { name: 'GitHub', colour: 'green', href: 'https://github.com/peamlo' },
+  { name: 'LinkedIn', colour: 'cyan', href: 'https://www.linkedin.com/in/peamlo/' },
+  { name: 'My band', colour: 'yellow', href: 'https://linktr.ee/ritual_nepal' },
+  { name: 'Letterboxd', colour: 'red', href: 'https://letterboxd.com/peamlo/' },
+];
 ---
 <Base title="About" page={ABOUT_PAGE}>
-  <Stack gap="4">
+  <Stack gap="2">
     <h1>About</h1>
     <p>I'm Pedro Amengual. I build web interfaces and design systems, and I like them small.</p>
-    <p>
-      <Button href="https://github.com/peamlo" variant="green">GitHub ▸</Button>
-    </p>
+    <Grid cols="2" gap="1">
+      {LINKS.map((l) => <Button href={l.href} variant={l.colour} size="lg">{l.name} ▸</Button>)}
+    </Grid>
     <div class="illustration">
       <Mosaic art={TELETEXT_SET} label="A television set showing a teletext page" />
     </div>

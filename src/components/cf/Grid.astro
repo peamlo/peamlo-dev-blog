@@ -1,0 +1,5 @@
+---
+// cf-grid — up to `cols` (2–4) columns that collapse on the grid's own width. gap: 0–8.
+const { as: Tag = 'div', cols, gap, ...rest } = Astro.props;
+---
+<Tag class="cf-grid" data-cols={cols} data-gap={gap} {...rest}><slot /></Tag>
