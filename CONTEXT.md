@@ -25,7 +25,7 @@ The molecule that previews a post in a list: title linking to the post, date, de
 _Avoid_: teaser, excerpt card
 
 **Site nav**:
-The molecule in the sidebar rail of the home page (only there): a vertical list of the top-level pages (Home, About) and every post, each with its page number, the current one marked by `aria-current="page"` (the selected caret). The fastext bar is the remote-control shortcut to the same top-level pages; the site nav is the index.
+The molecule in the sidebar rail of the home page (only there): a vertical list of the top-level pages (Home, About) and every post, each with its page number, the current one marked by `aria-current="page"` (the selected caret). A search field above the posts filters them by title as you type (shown only with JS). The fastext bar is the remote-control shortcut to the same top-level pages; the site nav is the index.
 _Avoid_: menu, navbar, header links
 
 **Mosaic art**:

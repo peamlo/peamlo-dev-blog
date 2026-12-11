@@ -1,6 +1,7 @@
 ---
 import Stack from '../cf/Stack.astro';
 import Link from '../cf/Link.astro';
+import Input from '../cf/Input.astro';
 import { url } from '../../url';
 import { getPosts, HOME_PAGE, ABOUT_PAGE } from '../../posts';
 
@@ -13,10 +14,32 @@ const posts = await getPosts();
       <li><Link variant="nav" page={ABOUT_PAGE} href={url('about/')}>About</Link></li>
     </Stack>
     <h2 id="site-nav-posts">Posts</h2>
-    <Stack as="ul" gap="1" role="list" aria-labelledby="site-nav-posts">
+    <!-- Hidden until the script runs: without JS the filter would do nothing. size 18 + one
+         character of padding each side fills the 20-cell rail. -->
+    <Input id="site-nav-search" type="search" size="18" placeholder="Filter posts"
+      aria-label="Filter posts" autocomplete="off" aria-controls="site-nav-post-list" hidden />
+    <Stack as="ul" gap="1" role="list" aria-labelledby="site-nav-posts" id="site-nav-post-list">
       {posts.map(({ post, page }) => (
         <li><Link variant="nav" page={page} href={url(`posts/${post.id}/`)}>{post.data.title}</Link></li>
       ))}
     </Stack>
+    <p id="site-nav-search-status" role="status"></p>
   </Stack>
 </nav>
+
+<script>
+  // Filters the post list by title (case-insensitive substring) as the reader types.
+  const input = document.getElementById('site-nav-search') as HTMLInputElement;
+  const items = [...document.querySelectorAll<HTMLLIElement>('#site-nav-post-list > li')];
+  const status = document.getElementById('site-nav-search-status')!;
+  input.hidden = false;
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const li of items) {
+      li.hidden = !li.textContent!.toLowerCase().includes(q);
+      if (!li.hidden) shown++;
+    }
+    status.textContent = shown ? '' : 'No posts match.';
+  });
+</script>
