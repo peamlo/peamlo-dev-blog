@@ -39,9 +39,9 @@ Bumped `@peamlo/ceefax-ui` from `^0.2.0` to `^0.7.0`. Breaking changes and what 
   - `.github/PULL_REQUEST_TEMPLATE.md` — adapted: contract impact = adapter/molecule props; testing = `npm run build`, pages render, a11y/keyboard checked.
 - [x] **Skills**: same 22 skills from `mattpocock/skills`, installed under `.agents/skills/` and tracked in `skills-lock.json` (copy the lockfile from ceefax-ui and reinstall, or copy the folder). `.claude/skills` is a committed relative symlink → `../.agents/skills`.
 - [x] **Conventional commits**: `husky` + `@commitlint/cli` + `@commitlint/config-conventional` as devDependencies, `"prepare": "husky"`, `commitlint.config.js` (extends `config-conventional`), `.husky/commit-msg` = `npx --no -- commitlint --edit "$1"`.
-- [ ] `.github/workflows/pr-title-lint.yml` — copy the current (SHA-pinned) workflow as-is. Set the repo to squash-only with `squash_merge_commit_title=PR_TITLE`. _(workflow done; repo settings pending until the GitHub repo exists)_
+- [x] `.github/workflows/pr-title-lint.yml` — copy the current (SHA-pinned) workflow as-is. Set the repo to squash-only with `squash_merge_commit_title=PR_TITLE`. _(done 2026-12-11)_
 - [x] `.github/dependabot.yml` — same file (monthly, 7-day cooldown, `build(deps)` / `ci(deps)` prefixes so Dependabot titles pass `lint-title`); drop the `storybook` group.
-- [ ] `.github/workflows/ci.yml` with the `security` job + `.github/zizmor.yml` (hash-pin every action). Make `lint-title` and `security` required checks in a `main protection` ruleset, and record it in the squash-only ADR. _(workflow done; ruleset pending — required checks: `lint-title`, `build`, `security`)_
+- [x] `.github/workflows/ci.yml` with the `security` job + `.github/zizmor.yml` (hash-pin every action). Make `lint-title` and `security` required checks in a `main protection` ruleset, and record it in the squash-only ADR. _(done 2026-12-11: `main protection` requires `lint-title`, `build`, `security`; Dependabot alerts and security updates on, which dependency review needs)_
 - [x] `.claude/launch.json` with an `astro dev` configuration (port 4321).
 
 ### 1. Minimal project
@@ -105,7 +105,7 @@ Adapters to create:
 - [ ] `<html data-theme="accessible">` enables the AAA-contrast palette, with no JS or markup changes.
 
 ### 9. Deployment
-- [ ] GitHub Pages: `.github/workflows/pages.yml` uses the same SHA-pinned first-party actions as ceefax-ui (checkout → setup-node → build → upload-pages-artifact → deploy-pages) instead of `withastro/action`, which only wraps those steps. `base: "/peamlo-dev-blog"` in `astro.config.mjs`; internal links go through `src/url.ts`.
+- [x] GitHub Pages: `.github/workflows/pages.yml` uses the same SHA-pinned first-party actions as ceefax-ui (checkout → setup-node → build → upload-pages-artifact → deploy-pages) instead of `withastro/action`, which only wraps those steps. `base: "/peamlo-dev-blog"` in `astro.config.mjs`; internal links go through `src/url.ts`.
 
 ## Simple content-based apps
 
@@ -119,4 +119,4 @@ Adapters to create:
 - [x] No additional UI dependencies in `package.json` (husky/commitlint dev deps are fine).
 - [x] `AGENTS.md`, `CLAUDE.md`, `CONTEXT.md`, `docs/adr/`, `docs/agents/`, PR template, skills + symlink in place.
 - [ ] A non-conventional commit message is rejected locally; PR title lint runs in CI.
-- [ ] Deployed to GitHub Pages.
+- [x] Deployed to GitHub Pages: https://peamlo.github.io/peamlo-dev-blog/
