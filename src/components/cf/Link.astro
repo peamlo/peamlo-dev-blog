@@ -1,0 +1,7 @@
+---
+// cf-link — marks itself aria-current="page" when href is the current page.
+const { href, variant, ...rest } = Astro.props;
+const trim = (p: string) => p.replace(/\/$/, '');
+const current = trim(href) === trim(Astro.url.pathname) ? 'page' : undefined;
+---
+<a class="cf-link" href={href} data-variant={variant} aria-current={current} {...rest}><slot /></a>

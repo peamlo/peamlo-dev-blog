@@ -1,0 +1,5 @@
+---
+// cf-stack — vertical rhythm. gap: 0–8.
+const { as: Tag = 'div', gap, ...rest } = Astro.props;
+---
+<Tag class="cf-stack" data-gap={gap} {...rest}><slot /></Tag>

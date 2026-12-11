@@ -1,0 +1,39 @@
+---
+import '@peamlo/ceefax-ui';
+import Page from '../components/cf/Page.astro';
+import Fastext from '../components/cf/Fastext.astro';
+import Center from '../components/cf/Center.astro';
+import SiteNav from '../components/molecules/SiteNav.astro';
+import { url } from '../url';
+
+const { title, description = 'Pedro Amengual — blog and portfolio.' } = Astro.props;
+const keys = [
+  { label: 'Home', href: url(), band: 'red' as const },
+  { label: 'About', href: url('about/'), band: 'green' as const },
+  { label: 'GitHub', href: 'https://github.com/peamlo', band: 'yellow' as const },
+  { label: 'Demo', href: 'https://peamlo.github.io/ceefax-ui/', band: 'cyan' as const },
+];
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <title>{title ? `${title} · peamlo.dev` : 'peamlo.dev'}</title>
+  </head>
+  <body>
+    <Page>
+      <Center slot="header" max="layout"><SiteNav /></Center>
+      <Center max="layout"><slot /></Center>
+      <Center slot="footer" max="layout"><Fastext keys={keys} /></Center>
+    </Page>
+  </body>
+</html>
+
+<style is:global>
+  /* The page shell paints the canvas; the body only drops the UA margin around it. */
+  body { margin: 0; background: var(--cf-bg); }
+  /* Lists laid out by a primitive (role="list" keeps their semantics in Safari) drop the UA bullets. */
+  ul[role="list"] { list-style: none; margin: 0; padding: 0; }
+</style>

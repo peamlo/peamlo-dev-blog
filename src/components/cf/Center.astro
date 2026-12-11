@@ -1,0 +1,5 @@
+---
+// cf-center — centred reading column. max: content (default) | layout.
+const { as: Tag = 'div', max, ...rest } = Astro.props;
+---
+<Tag class="cf-center" data-max={max} {...rest}><slot /></Tag>

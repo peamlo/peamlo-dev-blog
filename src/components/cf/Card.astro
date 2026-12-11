@@ -1,0 +1,8 @@
+---
+// cf-card with its __title / __body slots. The title slot lets a molecule put a link in it.
+const { variant, as: Tag = 'article' } = Astro.props;
+---
+<Tag class="cf-card" data-variant={variant}>
+  <h2 class="cf-card__title"><slot name="title" /></h2>
+  <div class="cf-card__body"><slot /></div>
+</Tag>

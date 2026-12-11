@@ -1,0 +1,15 @@
+---
+import Cluster from '../cf/Cluster.astro';
+import Link from '../cf/Link.astro';
+import { url } from '../../url';
+
+const pages = [
+  { label: 'Home', href: url() },
+  { label: 'About', href: url('about/') },
+];
+---
+<nav aria-label="Site">
+  <Cluster as="ul" gap="3" role="list">
+    {pages.map((p) => <li><Link variant="nav" href={p.href}>{p.label}</Link></li>)}
+  </Cluster>
+</nav>

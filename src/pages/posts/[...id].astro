@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Stack from '../../components/cf/Stack.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date } = post.data;
+---
+<Base title={title} description={description}>
+  <Stack as="article" gap="3">
+    <h1>{title}</h1>
+    <p><time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time></p>
+    <div class="prose"><Content /></div>
+  </Stack>
+</Base>
+
+<style>
+  /* Markdown renders bare elements with UA colours; point links at the theme's alias. */
+  .prose :global(a) { color: var(--cf-link); }
+  .prose :global(a:hover) { color: var(--cf-link-hover); }
+</style>

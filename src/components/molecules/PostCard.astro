@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Card from '../cf/Card.astro';
+import Link from '../cf/Link.astro';
+import { url } from '../../url';
+
+const { post, variant }: { post: CollectionEntry<'posts'>; variant?: string } = Astro.props;
+const { title, description, date } = post.data;
+---
+<Card variant={variant}>
+  <Link slot="title" href={url(`posts/${post.id}/`)}>{title}</Link>
+  <p><time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time></p>
+  <p>{description}</p>
+</Card>

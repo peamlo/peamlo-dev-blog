@@ -1,0 +1,6 @@
+---
+// cf-btn — a <button>, or an <a> when given href.
+const { variant, size, href, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class="cf-btn" data-variant={variant} data-size={size} href={href} {...rest}><slot /></Tag>

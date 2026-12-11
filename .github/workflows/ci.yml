@@ -1,0 +1,52 @@
+# `build` checks the site builds (astro check is not wired: no extra deps).
+# The `security` job lints workflows with zizmor and reviews dependencies a PR
+# adds. Both jobs are required by the `main protection` ruleset — see ADR-0002.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  # Supply-chain gate: zizmor lints the workflows (unpinned actions, template
+  # injection, excess permissions) and dependency review flags any dependency a
+  # PR adds with a high-severity advisory or a non-permissive licence. Runs on
+  # every PR, with no `paths:` filter: it is a required check, and a required
+  # check that never reports leaves the PR BLOCKED.
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: zizmorcore/zizmor-action@53290badfa369cb0bf7ad16342cb62c2fa47ac7b # v0.8.0
+        with:
+          version: 1.16.3
+          advanced-security: false # fail the job on findings instead of uploading SARIF
+          annotations: true
+      # Needs a base..head diff, so PRs only.
+      - if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        with:
+          fail-on-severity: high
+          allow-licenses: >-
+            MIT, ISC, 0BSD, BSD-2-Clause, BSD-3-Clause, Apache-2.0, BlueOak-1.0.0,
+            CC0-1.0, CC-BY-4.0, MPL-2.0, Python-2.0, Unlicense, WTFPL

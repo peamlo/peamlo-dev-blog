@@ -1,0 +1,12 @@
+---
+// cf-fastext — one to four teletext keys. A key is coloured text by default; `band` fills it,
+// and then `variant` names the ink. Every key keeps its text label: colour is never the only cue.
+type Colour = 'red' | 'green' | 'yellow' | 'blue' | 'cyan' | 'magenta';
+interface Key { label: string; href: string; variant?: Colour; band?: Colour }
+const { keys, label = 'Fastext' }: { keys: Key[]; label?: string } = Astro.props;
+---
+<nav aria-label={label}>
+  <ul class="cf-fastext">
+    {keys.map((k) => <li><a class="cf-fastext__key" data-variant={k.variant} data-band={k.band} href={k.href}>{k.label}</a></li>)}
+  </ul>
+</nav>

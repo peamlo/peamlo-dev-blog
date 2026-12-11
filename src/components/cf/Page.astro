@@ -1,0 +1,10 @@
+---
+// cf-page shell: header / body / footer slots. `frame` = 4:3 screen, where only the
+// body scrolls, so it gets tabindex="0" to stay keyboard-reachable.
+const { frame = false } = Astro.props;
+---
+<div class="cf-page" data-frame={frame || undefined}>
+  <header class="cf-page__header"><slot name="header" /></header>
+  <main class="cf-page__body" tabindex={frame ? 0 : undefined}><slot /></main>
+  <footer class="cf-page__footer"><slot name="footer" /></footer>
+</div>
