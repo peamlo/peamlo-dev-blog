@@ -6,7 +6,7 @@ import Fastext from '../components/cf/Fastext.astro';
 import { url } from '../url';
 
 // `page` is the teletext page number (src/posts.ts); `date` is when the page was published,
-// for the header row's clock — a post passes its date, other pages the build time.
+// for the header row's clock until the script below ticks it live in the reader's local time.
 const {
   title,
   description = 'Pedro Amengual — blog and portfolio.',
@@ -36,6 +36,30 @@ const keys = [
       <slot />
       <Fastext slot="footer" keys={keys} />
     </Page>
+    <script>
+      // Live teletext clock: ticks the header row's time in the reader's local time every
+      // second. Lives here, not in HeaderRow, since adapters hold no logic (ADR-0001); the
+      // server-rendered UTC time is the no-JS fallback.
+      const clock = document.getElementById('header-clock') as HTMLTimeElement;
+      // en-US for three-letter months ("Sep", not en-GB's "Sept"); h23 so midnight is 00, not 24.
+      const format = new Intl.DateTimeFormat('en-US', {
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23',
+      });
+      const tick = () => {
+        const now = new Date();
+        const p = Object.fromEntries(format.formatToParts(now).map(({ type, value }) => [type, value]));
+        clock.dateTime = now.toISOString();
+        clock.firstElementChild!.textContent = p.month + p.day; // "Dec11"
+        clock.lastChild!.textContent = ` ${p.hour}:${p.minute}:${p.second}`;
+      };
+      tick();
+      setInterval(tick, 1000);
+    </script>
   </body>
 </html>
 
