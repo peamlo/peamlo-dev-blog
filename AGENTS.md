@@ -12,7 +12,7 @@ This repo inherits ceefax-ui's contract: **one semantic class on the correct nat
 - **Molecules** (`src/components/molecules/`) compose adapters and never write `cf-*` directly.
 - **Never** invent state classes (`--active`, `is-current`). Use `disabled`, `:focus-visible`, `aria-current`; interactive widgets take the state attributes of their APG pattern.
 - Custom CSS reads **semantic aliases** (`--cf-bg`, `--cf-bg-2`, `--cf-link`, …), never `--cf-base-*` or hex values, so it follows the accessible theme.
-- The one Web Component, `<cf-loader>`, is imported by its subpath (`@peamlo/ceefax-ui/elements/cf-loader`) in a `<script>` on the page that uses it — never in the global layout. Pictures are `cf-mosaic` text, not an element.
+- The one Web Component, `<cf-loader>`, is imported by its subpath (`@peamlo/ceefax-ui/elements/cf-loader`) in a `<script>` on the page that uses it — never in the global layout. Pictures are `cf-mosaic` text, not an element: draw them as pixel rows in `src/art.ts` and render them with the `Mosaic` adapter, which converts them at build time (`src/mosaic.ts`) and preloads the mosaic font.
 - The library sits in cascade layers (`ceefax.*`), so any unlayered CSS here beats it without `!important`. Don't put site CSS in a layer unless `ceefax` is in the order.
 - Internal links go through `url()` from `src/url.ts`, so they respect the GitHub Pages `base`.
 
@@ -23,6 +23,7 @@ npm install
 npm run dev       # astro dev — http://localhost:4321/peamlo-dev-blog/
 npm run build     # astro build → dist/
 npm run preview   # serve dist/
+npm test          # node --test over src/**/*.test.ts (the mosaic generator)
 ```
 
 When starting the dev server as an agent, use background mode: `npx astro dev --background` (manage it with `astro dev stop|status|logs`).

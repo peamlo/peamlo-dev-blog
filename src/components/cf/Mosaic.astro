@@ -1,0 +1,15 @@
+---
+// cf-mosaic — teletext graphics as text, generated from pixel art at build time (src/mosaic.ts).
+// `label` makes it an image (role="img" + aria-label); without one it's decoration (aria-hidden).
+// It preloads Bedstead's mosaic subset itself (a body-ok <link>), as ceefax-ui advises, so the
+// cells appear with the text; the URL is the same hashed file the stylesheet uses.
+import mosaicFont from '@peamlo/ceefax-ui/fonts/bedstead-3.261-regular-mosaic.woff2?url';
+import { toMosaic } from '../../mosaic';
+
+const { art, label }: { art: string[]; label?: string } = Astro.props;
+const rows = toMosaic(art);
+---
+<link rel="preload" href={mosaicFont} as="font" type="font/woff2" crossorigin />
+<span class="cf-mosaic" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}
+  >{rows.map((runs, i) => (<>{i > 0 && '\n'}{runs.map((r) => (r.ink ? <span data-variant={r.ink}>{r.text}</span> : r.text))}</>))}</span
+>

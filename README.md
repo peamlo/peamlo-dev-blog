@@ -31,6 +31,7 @@ The file name is the URL: `src/content/posts/my-post.md` → `/posts/my-post/`.
 src/components/cf/         adapters: one ceefax-ui class each, props → class/data-*/ARIA
 src/components/molecules/  site components built from adapters (PostCard, SiteNav)
 src/posts.ts               published posts, newest first, with their teletext page numbers
+src/art.ts, src/mosaic.ts  pixel art, and the build-time converter to mosaic characters
 src/layouts/Base.astro     imports ceefax-ui once, renders the page shell
 src/content/posts/         Markdown posts
 src/pages/                 routes

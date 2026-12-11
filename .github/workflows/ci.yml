@@ -1,4 +1,4 @@
-# `build` checks the site builds (astro check is not wired: no extra deps).
+# `build` runs the unit tests and checks the site builds (astro check is not wired: no extra deps).
 # The `security` job lints workflows with zizmor and reviews dependencies a PR
 # adds. Both jobs are required by the `main protection` ruleset — see ADR-0002.
 name: ci
@@ -24,6 +24,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
 
   # Supply-chain gate: zizmor lints the workflows (unpinned actions, template

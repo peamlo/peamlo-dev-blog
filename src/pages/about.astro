@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Stack from '../components/cf/Stack.astro';
 import Button from '../components/cf/Button.astro';
+import Mosaic from '../components/cf/Mosaic.astro';
 import { ABOUT_PAGE } from '../posts';
+import { TELETEXT_SET } from '../art';
 ---
 <Base title="About" page={ABOUT_PAGE}>
   <Stack gap="4">
@@ -11,5 +13,13 @@ import { ABOUT_PAGE } from '../posts';
     <p>
       <Button href="https://github.com/peamlo" variant="green">GitHub ▸</Button>
     </p>
+    <div class="illustration">
+      <Mosaic art={TELETEXT_SET} label="A television set showing a teletext page" />
+    </div>
   </Stack>
 </Base>
+
+<style>
+  /* The mosaic is one inline box, so centring its line centres the picture. */
+  .illustration { text-align: center; }
+</style>

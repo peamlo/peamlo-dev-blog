@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test": "node --test 'src/**/*.test.ts'"
   },
   "dependencies": {
     "@peamlo/ceefax-ui": "^0.7.0",

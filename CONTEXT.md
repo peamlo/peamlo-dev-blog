@@ -25,8 +25,12 @@ The molecule that previews a post in a list: title linking to the post, date, de
 _Avoid_: teaser, excerpt card
 
 **Site nav**:
-The molecule in the sidebar rail on every page: a vertical list of the top-level pages (Home, About) and every post, each with its page number, the current one marked by `aria-current="page"` (the selected caret). The fastext bar is the remote-control shortcut to the same top-level pages; the site nav is the index.
+The molecule in the sidebar rail of the home page (only there): a vertical list of the top-level pages (Home, About) and every post, each with its page number, the current one marked by `aria-current="page"` (the selected caret). The fastext bar is the remote-control shortcut to the same top-level pages; the site nav is the index.
 _Avoid_: menu, navbar, header links
+
+**Mosaic art**:
+A picture drawn as pixel rows in `src/art.ts` (one colour letter per pixel) and turned into ceefax-ui mosaic characters at build time by `src/mosaic.ts`, two pixels across and three down per cell, one colour per cell. The PEAMLO logo on the home page and the teletext set on the About page.
+_Avoid_: image, sprite, canvas, icon
 
 **Page number**:
 The teletext number a page is known by: Home is 100, About 199, posts from 201 numbered oldest first (`src/posts.ts`). Shown in the header row and beside each site nav link; never in a page's heading.

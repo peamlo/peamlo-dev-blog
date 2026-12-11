@@ -1,18 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
 import Stack from '../components/cf/Stack.astro';
+import Sidebar from '../components/cf/Sidebar.astro';
+import Mosaic from '../components/cf/Mosaic.astro';
 import PostCard from '../components/molecules/PostCard.astro';
+import SiteNav from '../components/molecules/SiteNav.astro';
 import { getPosts, HOME_PAGE } from '../posts';
+import { PEAMLO } from '../art';
 
 const posts = await getPosts();
 const variants = ['cyan', 'yellow', 'green', 'magenta'];
 ---
 <Base page={HOME_PAGE}>
-  <Stack gap="4">
-    <h1>peamlo.dev</h1>
-    <p>Notes on CSS, design systems and the web, by Pedro Amengual.</p>
-    <Stack as="ul" gap="3" role="list" aria-label="Posts">
-      {posts.map(({ post }, i) => <li><PostCard post={post} variant={variants[i % variants.length]} /></li>)}
+  <!-- In the frame (1em = cell / 0.6) the default 20-cell rail + 2-cell gap leaves the main
+       column 58 cells (80-cell grid) = 34.8em, above the 14em minimum, so the rail stays
+       beside the content. Below 40em the frame is off and a phone's main column falls under
+       14em, so the rail stacks on top. -->
+  <Sidebar gap="3" min="14em">
+    <SiteNav slot="side" />
+    <Stack gap="4">
+      <h1><Mosaic art={PEAMLO} label="peamlo" /></h1>
+      <p>Notes on CSS, design systems and the web, by Pedro Amengual.</p>
+      <Stack as="ul" gap="3" role="list" aria-label="Posts">
+        {posts.map(({ post }, i) => <li><PostCard post={post} variant={variants[i % variants.length]} /></li>)}
+      </Stack>
     </Stack>
-  </Stack>
+  </Sidebar>
 </Base>
+
+<style>
+  /* The logo is the heading: one mosaic cell per text cell, not a heading's double size. */
+  h1 { font-size: 1em; margin: 0; }
+</style>

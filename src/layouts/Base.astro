@@ -3,8 +3,6 @@ import '@peamlo/ceefax-ui';
 import Page from '../components/cf/Page.astro';
 import HeaderRow from '../components/cf/HeaderRow.astro';
 import Fastext from '../components/cf/Fastext.astro';
-import Sidebar from '../components/cf/Sidebar.astro';
-import SiteNav from '../components/molecules/SiteNav.astro';
 import { url } from '../url';
 
 // `page` is the teletext page number (src/posts.ts); `date` is when the page was published,
@@ -35,14 +33,7 @@ const keys = [
          wraps the slots' content: a Center would add its own padding and width. -->
     <Page frame cells={80}>
       <HeaderRow slot="header" page={page} service="PEAMLO.DEV" time={date} />
-      <!-- In the frame (1em = cell / 0.6) the default 20-cell rail + 2-cell gap leaves the main
-           column 58 cells (80-cell grid) = 34.8em, above the 14em minimum, so the rail stays
-           beside the content. Below 40em the frame is off and a phone's main column falls under
-           14em, so the rail stacks on top. -->
-      <Sidebar gap="3" min="14em">
-        <SiteNav slot="side" />
-        <slot />
-      </Sidebar>
+      <slot />
       <Fastext slot="footer" keys={keys} />
     </Page>
   </body>
