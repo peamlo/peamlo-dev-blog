@@ -40,14 +40,13 @@ const keys = [
       // Live teletext clock: ticks the header row's time in the reader's local time every
       // second. Lives here, not in HeaderRow, since adapters hold no logic (ADR-0001); the
       // server-rendered UTC time is the no-JS fallback.
+      const clock = document.getElementById('header-clock') as HTMLTimeElement;
       const tick = () => {
         const now = new Date();
         const local = now.toString(); // "Fri Dec 11 2026 13:51:39 GMT+0100 (...)"
-        for (const el of document.querySelectorAll<HTMLTimeElement>('.cf-header-row__time')) {
-          el.dateTime = now.toISOString();
-          el.firstElementChild!.textContent = local.slice(4, 7) + local.slice(8, 10);
-          el.lastChild!.textContent = ' ' + local.slice(16, 24);
-        }
+        clock.dateTime = now.toISOString();
+        clock.firstElementChild!.textContent = local.slice(4, 7) + local.slice(8, 10);
+        clock.lastChild!.textContent = ' ' + local.slice(16, 24);
       };
       tick();
       setInterval(tick, 1000);

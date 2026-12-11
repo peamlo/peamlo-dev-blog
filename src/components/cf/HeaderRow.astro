@@ -8,7 +8,7 @@ const utc = time.toUTCString(); // "Fri, 11 Dec 2026 12:51:39 GMT"
   <span class="cf-header-row__page">P{page}</span>
   <span class="cf-header-row__service">{service}</span>
   <span class="cf-header-row__rolling">{page}</span>
-  <time class="cf-header-row__time" datetime={time.toISOString()}
+  <time id="header-clock" class="cf-header-row__time" datetime={time.toISOString()}
     ><span class="cf-header-row__date">{utc.slice(8, 11)}{utc.slice(5, 7)}</span> {utc.slice(17, 25)}</time
   >
 </header>
